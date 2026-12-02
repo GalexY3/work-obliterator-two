@@ -39,3 +39,7 @@ A local agent can call the CLI or read `GET /tasks` and send `PUT /tasks` with t
 `tablero.json`, `proyectos.json`, `settings.json` and `covers/` are stored beside the app and ignored by Git. Back those up to retain your data when upgrading. Existing users can replace the app files in place. The panel reads the board directly about once per second and can be removed from Windows Startup without removing the app.
 
 Visual references include [YouTube's dark-theme design notes](https://blog.youtube/inside-youtube/youtube-ambient-color-mode-visual-language-redesign/) and compact playlist cards. The interface and assets are built for TWO.
+
+## Monsters
+
+The **Monstruos** view shows unfinished work and projects as ten illustrated levels. Set total active person-hours and the minimum resources required in the card editor. The higher band determines the level. Dates control placement in the timeline separately, with undated work displayed below it. Items missing an estimate stay unranked. Edit the card to update its estimate or deadline.
