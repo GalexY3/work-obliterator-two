@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="/icon.png"><title>the work obliterator TWO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#23241f;font:15px system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:clamp(20px,5vw,70px)}header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}h1{font:clamp(52px,8vw,101px)/.93 Georgia,serif;letter-spacing:-.08em;margin:8px 0 0}.eyebrow,.area{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.eyebrow{color:#8e382b}button,select,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #bc5436;outline-offset:3px}.primary{background:#24251f;color:white;border:0;border-radius:9px;padding:12px 16px;white-space:nowrap}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.lane{background:#eae7dc;border-radius:16px;min-height:240px;padding:13px}.lane:first-child{background:#f1dfd3}.lane:last-child{background:#e3e8db}.lane h2{margin:4px 4px 14px;font-size:15px;display:flex;justify-content:space-between}.lane h2 span{color:#595b50}.lane.over{outline:2px solid #a74831}.card{background:#fffdf8;border:1px solid #23241f19;border-radius:11px;margin:0 0 9px;padding:14px;cursor:grab}.card:first-of-type{box-shadow:0 2px 4px #23241f0b}.card.feature{border-top:4px solid #a74831}.area{color:#71574e}.card h3{margin:5px 0 8px;font-size:19px;line-height:1.2}.title{border:0;background:none;color:inherit;padding:0;text-align:left;font-weight:750}.card p{margin:0 0 10px;color:#56554c;line-height:1.42;white-space:pre-wrap}.date{display:inline-block;background:#f5e5d7;color:#853827;border-radius:5px;padding:4px 7px;font-size:12px;font-weight:700}.steps{display:grid;gap:7px;margin:12px 0}.steps label{display:flex;gap:7px;align-items:baseline}.steps input{accent-color:#753829}.steps input:checked+span{text-decoration:line-through;color:#626558}.card a{color:#833c2c;display:inline-block;margin-top:8px}#status{min-height:24px;color:#843c28;font-weight:650}dialog{border:none;border-radius:16px;width:min(510px,94vw);padding:24px;background:#fffdf8}dialog::backdrop{background:#24251f77}form{display:grid;gap:12px}form h2{margin:0}form label{display:grid;gap:4px;font-weight:600}input:not([type=checkbox]),textarea,select{width:100%;padding:8px;border:1px solid #969489;border-radius:6px;background:white}textarea{resize:vertical}.row{display:flex;gap:10px}.row>*{flex:1}.actions{display:flex;justify-content:space-between;align-items:center;gap:8px}.plain{background:none;border:0;padding:8px}.empty{color:#666;text-align:center;padding:15px}@media(max-width:750px){.board{grid-template-columns:1fr}header{align-items:center}.lane{min-height:110px}}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;flex-wrap:wrap}.tabs,.filters{display:flex;flex-wrap:wrap;gap:6px}.pill{padding:7px 11px;border:1px solid #25251f27;border-radius:20px;background:#fffdf8;color:#292a24}.pill[aria-pressed=true]{background:#292a24;color:#fff}.kind{font-size:12px;font-weight:700;display:inline-flex;gap:5px;align-items:center;border-radius:6px;padding:4px 7px;background:#ebe6db;margin-bottom:7px}.kind[data-kind=event]{background:#e8e1fa;color:#4f3978}.kind[data-kind=work]{background:#f4dfd3;color:#793d2b}.kind[data-kind=check]{background:#f5eccf;color:#674d15}.kind[data-kind=admin]{background:#dfead8;color:#375832}.project-header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:14px}.project-header input{max-width:320px}.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.project{padding:14px;background:#fffdf8;border:1px solid #23241f19;border-radius:12px;min-width:0}.project h3{margin:4px 0 6px;overflow-wrap:anywhere}.project p{color:#55574d;margin:6px 0;overflow-wrap:anywhere}.project details{margin-top:10px}.project summary{cursor:pointer;font-weight:650}.project ul{padding-left:22px;max-height:250px;overflow:auto;overflow-wrap:anywhere}.project .path{font:12px monospace}.project .path button{margin-left:5px}
+.notes-link{text-decoration:none;display:inline-flex;align-items:center}h1{text-wrap:balance;font-size:clamp(47px,7vw,88px)}</style>
+<style id="dark-default">
+:root{color-scheme:dark;--page:#121214;--panel:#1b1b1e;--card:#252529;--line:#3d3c42;--text:#f6f5f7;--secondary:#c6c4ca;--lime:#a8def4;--focus:#24212a}
+body{background:var(--page);color:var(--text);font-size:15px}
+.eyebrow,.card a,.project a{color:var(--lime)}
+.primary{background:var(--lime);color:#1b2010;font-weight:750}.primary:hover{background:#d0f0ff}
+.lane,.lane:last-child{background:var(--panel);border:1px solid var(--line)}
+.lane:first-child{background:var(--focus);border-color:#584357}
+.lane h2 span,.card p,.project p,.empty{color:var(--secondary)}
+.card,.project{background:var(--card);border-color:var(--line)}
+.lane:first-child .card:first-of-type{border-top:4px solid var(--lime)}
+.area{color:#d2d7bb}.pill{background:#27272c;border-color:#48474f;color:var(--text)}
+.pill[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#1b2010;font-weight:700}
+.kind{background:#424733;color:#e3e7d5}.kind[data-kind=event]{background:#42355b;color:#edddff}.kind[data-kind=work]{background:#513b30;color:#ffddc6}.kind[data-kind=check]{background:#4b4128;color:#ffe7a9}.kind[data-kind=admin]{background:#324634;color:#d4f1d3}
+.date{background:#4e4127;color:#ffe2a1}.steps input{accent-color:var(--lime)}.steps input:checked+span{color:#abb39b}
+#status{color:#e1e8a7}.lane.over{outline-color:var(--lime)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line)}dialog::backdrop{background:#0b0d0acc}
+input:not([type=checkbox]),textarea,select{background:#1b1b1f;color:var(--text);border-color:#5c5a65}.plain{color:var(--text)}
+button:focus-visible,a:focus-visible{outline-color:var(--lime)}
+@media(max-width:750px){h1{font-size:clamp(46px,11vw,72px)}}
+.notes-link{text-decoration:none;display:inline-flex;align-items:center}h1{text-wrap:balance;font-size:clamp(47px,7vw,88px)}</style>
+<style id="compact-dark">
+:root{--page:#101011;--panel:#171719;--card:#212124;--line:#303035;--text:#f2f2f4;--secondary:#b1b1b8;--lime:#a9d8fa;--focus:#19181d}
+body{font-family:system-ui,sans-serif}
+main{max-width:1512px;padding:26px clamp(16px,3vw,48px)}
+header{align-items:center;margin-bottom:21px}
+h1{font:750 clamp(25px,4vw,47px)/1.07 system-ui,sans-serif;letter-spacing:-.055em;margin:8px 0 0}
+.eyebrow{color:var(--secondary);text-transform:none;letter-spacing:0;font-size:12px}
+.eyebrow img{height:25px;width:25px}
+.primary{border-radius:100px;background:#ededf0;color:#18181a;padding:9px 14px}
+.primary:hover,.pill[aria-pressed=true]:hover{background:#d6d6dc}
+.toolbar{padding:9px 0 13px;border-top:1px solid var(--line);margin:0 0 5px}
+.pill{background:#27272a;border:0;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:650}
+.pill:hover{background:#38383d}.pill[aria-pressed=true]{background:#ededf0;color:#171719}
+.board{gap:12px}.lane{padding:9px;border-radius:13px}.lane:first-child{border-color:#393440}
+.lane h2{padding:5px 5px 2px;margin:0 0 9px}.lane h2 span{font-size:12px}
+.card{padding:10px;border-radius:9px;display:grid;grid-template-columns:42px minmax(0,1fr);align-content:start;column-gap:9px}
+.card>*{grid-column:2}.card .tile{grid-column:1;grid-row:1/span 3;align-self:start;display:grid;place-items:center;height:39px;border-radius:7px;background:#353044;font-size:17px}
+.card .tile[data-kind=work]{background:#413148}.card .tile[data-kind=event]{background:#44323c}.card .tile[data-kind=admin]{background:#294044}.card .tile[data-kind=check]{background:#3e372a}
+.card h3{grid-row:1;margin:0 0 3px;font-size:15px;line-height:1.28}
+.card .area{grid-row:2;margin-bottom:4px;color:#b9b9c1;font-size:12px;text-transform:none;letter-spacing:0;font-weight:500}
+.card .kind{grid-row:3;justify-self:start;margin:0 0 6px;padding:2px 6px;font-size:11px;background:#343439;color:#d4d4db}
+.card .date{justify-self:start;margin:0 0 6px;padding:3px 6px}
+.card p,.card .steps{font-size:13px}.card p{margin-bottom:4px}.card .steps{margin:7px 0}.card a{font-size:12px;margin-top:3px}
+.lane:first-child .card:first-of-type{background:#282434;border-top:1px solid #625174;border-left:3px solid #c2a0ef}
+#status{margin-top:8px}
+@media(max-width:750px){main{padding-top:18px}h1{font-size:clamp(24px,6vw,36px)}header{gap:10px}.lane{min-height:100px}.toolbar{gap:8px}}
+</style>
+<style id="thumbnails">
+.notes-link[hidden]{display:none}
+.card{grid-template-columns:clamp(72px,8vw,116px) minmax(0,1fr)}
+.card .tile{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#292933}
+.project-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;margin-bottom:12px;background:#292933}
+.project{background:#1b1b1e}
+@media(min-width:751px) and (max-width:980px){.card{grid-template-columns:63px minmax(0,1fr)}}
+</style><main><header><div><div class="eyebrow"><img src="/icon.png" width="32" height="32" alt="" style="border-radius:7px;vertical-align:middle;margin-right:8px">Tablero personal</div><h1>the work obliterator TWO</h1></div><button class="primary" id="add">+ Nueva tarea</button></header>
+<div class="toolbar"><nav class="tabs" aria-label="Vistas"><button class="pill" data-view="tasks" aria-pressed="true">Tablero</button><button class="pill" data-view="projects" aria-pressed="false">Proyectos y ramas</button><a class="pill notes-link" id="obsidian" hidden>Obsidian</a></nav><div id="filters" class="filters" aria-label="Tipos de tarjeta"></div></div>
+<div id="board" class="board"></div>
+<section id="projectView" hidden><div class="project-header"><input id="projectSearch" type="search" aria-label="Buscar proyecto o rama" placeholder="Buscar proyecto o rama"><label><input id="showAux" type="checkbox"> Mostrar carpetas auxiliares</label></div><div id="projects" class="projects"></div></section><p id="status" role="status"></p></main>
+<dialog id="editor"><form id="form"><h2 id="editorTitle"></h2>
+<label>Tarea<input name="title" required maxlength="160"></label>
+<div class="row"><label>Área<input name="area"></label><label>Columna<select name="status"><option value="focus">Prioridad</option><option value="todo">Pendientes</option><option value="done">Hecho</option></select></label></div>
+<div class="row"><label>Fecha<input type="date" name="due"></label><label>Hora<input type="time" name="time"></label></div>
+<label>Tipo<select name="kind"><option value="work">Entrega</option><option value="admin">Trámite</option><option value="event">Evento</option><option value="check">Por verificar</option><option value="project">Proyecto</option></select></label>
+<label>Notas<textarea name="notes" rows="3"></textarea></label>
+<label>Enlace<input type="url" name="link" placeholder="https://"></label>
+<label>Miniatura propia<input name="cover" placeholder="https://… o ruta de portada de TWO"></label>
+<label>Pasos <textarea name="steps" rows="3" placeholder="Un paso por línea"></textarea></label>
+<div class="actions"><button type="button" class="plain" id="remove">Eliminar</button><div><button type="button" class="plain" id="cancel">Cancelar</button><button class="primary">Guardar</button></div></div></form></dialog>
+<script>
+const kinds={work:'Entrega',admin:'Trámite',event:'Evento',check:'Por verificar',project:'Proyecto'};
+let filter='all', projectIndex;
+const columns={focus:'Prioridad',todo:'Pendientes',done:'Hecho'};
+const board=document.querySelector('#board'), notice=document.querySelector('#status'), dialog=document.querySelector('#editor'), form=document.querySelector('#form');
+let tasks=[],version,editing,dragged,busy=false;
+function make(tag,content='',className=''){
+  const node=document.createElement(tag);node.textContent=content;node.className=className;return node;
+}
+async function load(){
+  const response=await fetch('/tasks');
+  if(!response.ok) throw Error();
+  tasks=await response.json();version=response.headers.get('ETag');render();
+}
+async function save(next){
+  if(busy)return false;
+  busy=true;
+  try{
+    const response=await fetch('/tasks',{method:'PUT',headers:{'Content-Type':'application/json','If-Match':version},body:JSON.stringify(next)});
+    if(response.status===409){await load();notice.textContent='El tablero cambió en otra ventana. Revisa los cambios antes de volver a guardar.';return false;}
+    if(!response.ok)throw Error();
+    tasks=await response.json();version=response.headers.get('ETag');notice.textContent='Cambios guardados';render();return true;
+  }catch{notice.textContent='No se pudo guardar. Comprueba que el tablero sigue abierto.';render();return false;}
+  finally{busy=false;}
+}
+function update(id,changes){return save(tasks.map(task=>task.id===id?{...task,...changes}:task));}
+function thumbnail(kind,key,cover,className){
+  const image=make('img','',className);
+  const fallback='/thumbnail?'+new URLSearchParams({kind:kind||'work',key});
+  const validCover=/^(https?:\/\/|\/covers\/[a-f0-9]{16}\.(?:webp|png|jpe?g)$)/i.test(cover||'');
+  image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';
+  image.onerror=()=>{image.onerror=null;image.src=fallback;};
+  image.src=validCover?cover:fallback;
+  return image;
+}
+fetch('/settings').then(response=>response.json()).then(settings=>{
+  const link=document.querySelector('#obsidian');
+  if(link&&/^obsidian:\/\/open[?]/i.test(settings.obsidian||'')){
+    link.href=settings.obsidian;link.hidden=false;
+  }
+}).catch(()=>{});
+function card(task){
+  const node=make('article','','card');node.draggable=true;
+  node.addEventListener('dragstart',event=>{dragged=task.id;event.dataTransfer.setData('text/plain',task.id);event.dataTransfer.effectAllowed='move';});
+  node.addEventListener('dragend',()=>{dragged=null;});
+  node.append(thumbnail(task.kind,task.id,task.cover,'tile'),make('div',kinds[task.kind]||'Pendiente','kind'));
+  if(task.area)node.append(make('div',task.area,'area'));
+  const heading=make('h3'),title=make('button',task.title,'title');
+  title.onclick=()=>edit(task);heading.append(title);node.append(heading);
+  if(task.due){const [year,month,day]=task.due.split('-');node.append(make('div',day+'/'+month+'/'+year+(task.time?' · '+task.time:''),'date'));}
+  if(task.notes)node.append(make('p',task.notes));
+  if(task.steps?.length){
+    const steps=make('div','','steps');
+    task.steps.forEach((step,index)=>{
+      const label=make('label'), box=make('input');box.type='checkbox';box.checked=step.done;
+      box.onchange=async()=>{if(!await update(task.id,{steps:task.steps.map((item,i)=>i===index?{...item,done:box.checked}:item)}))box.checked=step.done;};
+      label.append(box,make('span',step.text));steps.append(label);
+    });
+    node.append(steps);
+  }
+  if(/^https?:\/\//i.test(task.link||'')){
+    const link=make('a','Abrir referencia');link.href=task.link;link.target='_blank';link.rel='noopener noreferrer';node.append(link);
+  }
+  return node;
+}
+function render(){
+  board.replaceChildren();
+  for(const [key,name] of Object.entries(columns)){
+    const lane=make('section','','lane'),items=tasks.filter(task=>task.status===key&&(filter==='all'||task.kind===filter));
+    const heading=make('h2',name);heading.append(make('span',String(items.length)));lane.append(heading);
+    if(!items.length)lane.append(make('p','Sin tareas','empty'));
+    items.forEach(task=>lane.append(card(task)));
+    lane.ondragover=event=>{if(dragged){event.preventDefault();lane.classList.add('over');}};
+    lane.ondragleave=event=>{if(!lane.contains(event.relatedTarget))lane.classList.remove('over');};
+    lane.ondrop=event=>{event.preventDefault();lane.classList.remove('over');if(dragged)void update(dragged,{status:key});};
+    board.append(lane);
+  }
+}
+function edit(task){
+  editing=task;document.querySelector('#editorTitle').textContent=task?'Editar tarea':'Nueva tarea';
+  for(const key of ['title','area','status','due','time','notes','link','kind','cover'])form.elements[key].value=task?.[key]??(key==='status'?'todo':key==='kind'?'work':'');
+  form.elements.steps.value=task?.steps?.map(step=>step.text).join('\n')??'';
+  document.querySelector('#remove').hidden=!task;dialog.showModal();
+}
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const values=Object.fromEntries(new FormData(form));
+  values.title=values.title.trim();if(!values.title)return;
+  values.steps=values.steps.split('\n').map(line=>line.trim()).filter(Boolean).map(text=>({text,done:editing?.steps?.some(step=>step.text===text&&step.done)??false}));
+  if(await (editing?update(editing.id,values):save([...tasks,{id:crypto.randomUUID(),...values}])))dialog.close();
+};
+document.querySelector('#add').onclick=()=>edit();
+document.querySelector('#cancel').onclick=()=>dialog.close();
+document.querySelector('#remove').onclick=async()=>{if(editing&&confirm('¿Eliminar esta tarea?')&&await save(tasks.filter(task=>task.id!==editing.id)))dialog.close();};
+const filters=document.querySelector('#filters'), projectView=document.querySelector('#projectView');
+for(const [key,name] of Object.entries({all:'Todo',...kinds})){
+  const button=make('button',name,'pill');
+  button.setAttribute('aria-pressed',String(key===filter));
+  button.onclick=()=>{filter=key;for(const item of filters.children)item.setAttribute('aria-pressed',String(item===button));render();};
+  filters.append(button);
+}
+function renderProjects(){
+  if(!projectIndex)return;
+  const target=document.querySelector('#projects'),query=document.querySelector('#projectSearch').value.toLowerCase().trim();
+  const showAux=document.querySelector('#showAux').checked;
+  const found=projectIndex.filter(item=>(showAux||query||!item.auxiliary)&&[item.name,...item.branches,item.github?.defaultBranch??''].some(value=>value.toLowerCase().includes(query)));
+  target.replaceChildren();
+  if(!found.length)target.append(make('p','No hay coincidencias.'));
+  for(const item of found){
+    const tile=make('article','','project');
+    tile.append(thumbnail(item.type==='Carpeta'?'project':'repo',item.name,item.cover,'project-cover'));
+    tile.append(make('div',item.type+(item.legacy?' · Ruta antigua':''),'area'),make('h3',item.name));
+    if(item.path){
+    const path=make('p',item.path,'path'),copy=make('button','Copiar','plain');
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(item.path);copy.textContent='Copiado';}catch{notice.textContent='No se pudo copiar la ruta.';}};
+    path.append(copy);tile.append(path);
+    }
+    if(item.github){
+      const repo=item.github;
+      const link=make('a','GitHub');link.href=repo.url;link.target='_blank';link.rel='noopener noreferrer';
+      const remote=make('p',[repo.visibility==='private'?'Privado':'Público',repo.archived?'Archivado':'',repo.defaultBranch?'Predeterminada: '+repo.defaultBranch:''].filter(Boolean).join(' · '));
+      tile.append(link,remote);
+    }
+    if(item.branches.length){
+      tile.append(make('p',(item.current?'Rama actual · '+item.current:'HEAD separado')+' · '+item.worktrees+' directorios de trabajo'));
+      const details=make('details'),list=make('ul');details.append(make('summary',item.branches.length+' ramas locales'));
+      item.branches.forEach(branch=>list.append(make('li',branch)));details.append(list);tile.append(details);
+    }
+    target.append(tile);
+  }
+}
+async function openProjects(){
+  const target=document.querySelector('#projects');target.replaceChildren(make('p','Cargando proyectos…'));
+  try{const response=await fetch('/projects');if(!response.ok)throw Error();projectIndex=await response.json();renderProjects();}
+  catch{target.replaceChildren(make('p','No se pudo cargar el inventario.'));}
+}
+for(const button of document.querySelectorAll('[data-view]')){
+  button.onclick=()=>{
+    const projects=button.dataset.view==='projects';
+    for(const tab of document.querySelectorAll('[data-view]'))tab.setAttribute('aria-pressed',String(tab===button));
+    projectView.hidden=!projects;board.hidden=projects;board.style.display=projects?'none':'';filters.style.display=projects?'none':'';
+    if(projects)void openProjects();
+  };
+}
+document.querySelector('#projectSearch').oninput=renderProjects;
+document.querySelector('#showAux').onchange=renderProjects;
+load().catch(()=>{notice.textContent='No se pudo cargar el tablero.';});
+window.addEventListener('focus',()=>{if(!dialog.open&&!busy)load().catch(()=>{});});
+</script></html>

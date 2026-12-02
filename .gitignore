@@ -1,0 +1,9 @@
+tablero.json
+proyectos.json
+settings.json
+github.json
+covers/
+__pycache__/
+*.tmp
+*.log
+.obsidian/
