@@ -42,4 +42,4 @@ Visual references include [YouTube's dark-theme design notes](https://blog.youtu
 
 ## Monsters
 
-The **Monstruos** view shows unfinished work and projects as ten illustrated levels. Set total active person-hours and the minimum resources required in the card editor. The higher band determines the level. Dates control placement in the timeline separately, with undated work displayed below it. Items missing an estimate stay unranked. Edit the card to update its estimate or deadline.
+The **Monstruos** view shows every open card as one of ten illustrated levels, including projects, tasks, events and follow-ups. Set total active person-hours and the minimum resources required in the card editor. The higher band determines the level. Dates control placement in the level-by-deadline map and timeline separately, with undated work displayed below them. Items missing an estimate stay unranked. Edit the card to update its estimate or deadline.

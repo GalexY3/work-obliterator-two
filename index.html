@@ -77,6 +77,26 @@ h1{font:750 clamp(25px,4vw,47px)/1.07 system-ui,sans-serif;letter-spacing:-.055e
 .tier-items .empty{padding:7px;margin:0;text-align:left}
 @media(max-width:600px){.tier{grid-template-columns:76px 1fr}.tier h3{padding:8px}}
 </style><style>.thumbnail{overflow:hidden}.thumbnail>svg,.thumbnail>img{display:block;width:100%;height:100%;object-fit:cover}.tier-entry .thumbnail{display:block;width:100%;aspect-ratio:16/9;border-radius:4px}</style><style>
+#monsterView{--night:#17151e;--accent:#dcbafb}
+#monsterView .completed-head{padding:18px 20px;border:1px solid #453955;border-radius:14px;background:radial-gradient(ellipse at 86% 20%,#44334f 0,transparent 58%),#1c1924}
+.future-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.future-stat{background:#211c2b;border:1px solid #423653;border-radius:10px;padding:10px;display:grid;gap:3px}
+.future-stat strong{font-size:23px;color:#e3c9ff}.future-stat span{color:#c6bdd4;font-size:12px}
+.monster-map{overflow-x:auto;border:1px solid #43394f;border-radius:12px;background:#1a1722}
+.fate-grid{display:grid;grid-template-columns:138px repeat(7,minmax(68px,1fr));min-width:630px;padding:10px;gap:3px}
+.fate-head,.fate-axis{color:#cabed8;font-size:11px;padding:4px;align-self:center}
+.fate-head{text-align:center}.fate-axis{text-align:right}
+.fate-cell{height:25px;border:1px solid #30283b;border-radius:4px;background:#211b2c;display:grid;place-items:center}
+button.fate-cell{color:#fff3ff;background:#62477e;font-weight:750;border-color:#9673b4}button.fate-cell:hover{background:#79589a}
+button.fate-cell[data-urgent=true]{background:#714459;border-color:#b66b86}
+.monster-card .monster-stage{background:radial-gradient(ellipse at 50% 63%,#4a365a,transparent 65%),#24202d;border-radius:5px;display:grid;place-items:center;min-height:77px;overflow:hidden}
+.monster-card .monster-stage svg{filter:drop-shadow(0 3px 4px #09070e80)}
+.monster-card .unknown-stage{background:radial-gradient(ellipse at 50% 63%,#3b3949,transparent 65%),#23212b}
+.monster-card .unknown-stage svg{opacity:.55;filter:grayscale(1)}
+.monster-card:target{outline:2px solid #dcbafb;outline-offset:3px}
+.monster-card[data-urgent=true]{border-color:#855264}
+.repo-state{color:#d7c0ee;font-weight:700;font-size:12px}
+@media(max-width:580px){.future-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .monster-tab{outline:1px solid #735b80;outline-offset:-1px}
 #monsterView h3{margin:22px 0 10px}
 .monster-rules,.monster-bucket,.monster-no-date{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px}
@@ -99,6 +119,8 @@ h1{font:750 clamp(25px,4vw,47px)/1.07 system-ui,sans-serif;letter-spacing:-.055e
 <section id="monsterView" hidden>
   <div class="completed-head"><div><h2>Monstruos</h2><p>El tamaño mide esfuerzo y recursos. La posición indica cuánto falta para el plazo.</p></div><button id="addMonster" class="primary">Añadir proyecto</button></div>
   <details class="monster-rules"><summary>Cómo se calculan los 10 niveles</summary><p>Se toma el mayor de los dos niveles: horas de trabajo activo de todas las personas y recursos imprescindibles. Las horas son estimadas y excluyen las esperas. La fecha no altera el nivel.</p><p>Mínimos por recursos: medios propios, 1; permiso, dato o colaboración externa, 4; equipo o infraestructura especializada, 6; varios equipos o sistemas dedicados, 8; coordinación entre organizaciones, 9; movilización institucional, 10.</p><div id="monsterRules"></div></details>
+  <div class="future-summary" id="futureSummary"></div>
+  <h3>Mapa de plazos</h3><div id="monsterMap" class="monster-map"></div>
   <h3>Con plazo</h3><div id="monsterDeadlines"></div>
   <h3>Sin plazo</h3><div id="monsterUnscheduled"></div>
 </section>
@@ -256,13 +278,13 @@ function monsterName(level){return level?('Nivel '+level+' · '+creatures[level-
 function monsterCard(task,includeDate){
   const level=monsterLevel(task.monsterHours,task.monsterResources);
   const card=make('button','','monster-card');
-  card.type='button';card.style.setProperty('--size',(30+level*7)+'px');
-  if(level){
-    const art=make('span');art.innerHTML=creatureArt[level-1];card.append(art);
-  }
-  card.append(make('strong',task.title),make('span',monsterName(level),'monster-label'));
+  card.type='button';card.id='monster-'+task.id;
+  card.style.setProperty('--size',(45+level*6)+'px');
+  const art=make('span','',level?'monster-stage':'monster-stage unknown-stage');
+  art.innerHTML=creatureArt[level?level-1:0];card.append(art);
+  card.append(make('strong',task.title),make('span',[kinds[task.kind],monsterName(level)].filter(Boolean).join(' · '),'monster-label'));
   if(includeDate){
-    const d=daysAway(task.due);
+    const d=daysAway(task.due);card.dataset.urgent=String(d<=3);
     const proximity=d<0?(Math.abs(d)+' d de retraso'):d===0?'Hoy':('En '+d+' d');
     card.append(make('small',proximity+(task.time?' · '+task.time:'')));
   }
@@ -270,9 +292,32 @@ function monsterCard(task,includeDate){
   return card;
 }
 function renderMonsters(){
-  const candidates=tasks.filter(task=>['focus','todo'].includes(task.status)&&['work','project'].includes(task.kind));
+  const candidates=tasks.filter(task=>['focus','todo'].includes(task.status));
   const level=task=>monsterLevel(task.monsterHours,task.monsterResources);
   const dated=candidates.filter(task=>task.due);
+  const open=candidates.filter(task=>!task.due).sort((a,b)=>level(b)-level(a));
+  const summary=document.querySelector('#futureSummary');
+  summary.replaceChildren();
+  for(const [count,label] of [[candidates.length,'En tu futuro'],[dated.length,'Con plazo'],[open.length,'Sin plazo'],[candidates.filter(task=>!level(task)).length,'Sin estimar']]){
+    const stat=make('div','','future-stat');stat.append(make('strong',String(count)),make('span',label));summary.append(stat);
+  }
+  const map=make('div','','fate-grid');
+  map.append(make('div','Nivel / plazo','fate-head'));
+  for(const [name] of deadlines)map.append(make('div',name,'fate-head'));
+  for(let rank=10;rank>=0;rank--){
+    map.append(make('div',rank?rank+' · '+creatures[rank-1]:'Sin estimar','fate-axis'));
+    deadlines.forEach(([name,includes],index)=>{
+      const matches=dated.filter(task=>level(task)===rank&&includes(daysAway(task.due)));
+      const cell=make(matches.length?'button':'span',matches.length?String(matches.length):'','fate-cell');
+      if(matches.length){
+        cell.type='button';cell.dataset.urgent=String(index<3);
+        cell.setAttribute('aria-label',monsterName(rank)+', '+name+', '+matches.length+' pendientes');
+        cell.onclick=()=>{const destination=document.getElementById('monster-'+matches[0].id);destination?.focus({preventScroll:true});destination?.scrollIntoView({block:'nearest',inline:'nearest'});};
+      }
+      map.append(cell);
+    });
+  }
+  document.querySelector('#monsterMap').replaceChildren(map);
   const chart=make('div','','monster-chart');
   for(const [name,includes] of deadlines){
     const bucket=make('section','','monster-bucket');bucket.append(make('h4',name));
@@ -282,18 +327,17 @@ function renderMonsters(){
     chart.append(bucket);
   }
   document.querySelector('#monsterDeadlines').replaceChildren(chart);
-  const open=candidates.filter(task=>!task.due).sort((a,b)=>level(b)-level(a));
   const collection=make('div','','monster-no-date');
   for(const task of open)collection.append(monsterCard(task,false));
   if(!open.length)collection.append(make('span','Sin proyectos','monster-label'));
   document.querySelector('#monsterUnscheduled').replaceChildren(collection);
 }
 function updateMonsterEstimate(){
-  document.querySelector('#monsterEstimate').hidden=!['work','project'].includes(form.elements.kind.value);
+  document.querySelector('#monsterEstimate').hidden=form.elements.status.value==='done';
   const level=monsterLevel(form.elements.monsterHours.value,form.elements.monsterResources.value);
   document.querySelector('#monsterEstimatePreview').textContent=monsterName(level);
 }
-form.elements.kind.addEventListener('change',updateMonsterEstimate);
+form.elements.status.addEventListener('change',updateMonsterEstimate);
 form.elements.monsterHours.addEventListener('input',updateMonsterEstimate);
 form.elements.monsterResources.addEventListener('change',updateMonsterEstimate);
 document.querySelector('#addMonster').onclick=()=>edit(null,{kind:'project'});
@@ -359,6 +403,7 @@ function renderProjects(){
       const link=make('a','GitHub');link.href=repo.url;link.target='_blank';link.rel='noopener noreferrer';
       const remote=make('p',[repo.visibility==='private'?'Privado':'Público',repo.archived?'Archivado':'',repo.defaultBranch?'Predeterminada: '+repo.defaultBranch:''].filter(Boolean).join(' · '));
       tile.append(link,remote);
+      if(item.review){tile.append(make('p',item.review.state,'repo-state'),make('p',item.review.notes));}
     }
     if(item.branches.length){
       tile.append(make('p',(item.current?'Rama actual · '+item.current:'HEAD separado')+' · '+item.worktrees+' directorios de trabajo'));
